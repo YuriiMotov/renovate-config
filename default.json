@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "UTC",
+  "schedule": ["* 0-4 * * 3"],
+  "labels": ["internal", "dependencies"],
+  "commitMessageAction": "Bump",
+  "commitMessagePrefix": "⬆️",
+  "semanticCommits": "disabled",
+  "minimumReleaseAge": "7 days",
+  "lockFileMaintenance": {
+    "description": "Lock file maintenance - every Friday before 5 a.m.",
+    "enabled": true,
+    "schedule": ["* 0-4 * * 5"]
+  },
+  "pre-commit": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Group non-major Python dependency updates",
+      "matchManagers": ["pep621"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "python dependencies (non-major)"
+    },
+    {
+      "description": "Group GitHub Actions digest updates",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions"
+    },
+    {
+      "description": "Group pre-commit hook updates",
+      "matchManagers": ["pre-commit"],
+      "groupName": "pre-commit hooks"
+    }
+  ]
+}
