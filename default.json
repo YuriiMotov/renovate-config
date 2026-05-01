@@ -35,6 +35,11 @@
       "description": "Group pre-commit hook updates",
       "matchManagers": ["pre-commit"],
       "groupName": "pre-commit hooks"
+    },
+    {
+      "description": "Pin pre-commit hook digests",
+      "matchManagers": ["pre-commit"],
+      "pinDigests": true
     }
   ]
 }
